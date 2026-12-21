@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132a7d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sicílie ×3">
+<meta name="description" content="30 úkolů na Sicílii pro Sáru, Olču a Domču. Odškrtávejte a sbírejte body.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sicílie ×3 · 30 úkolů">
+<meta property="og:description" content="Sára, Olča a Domča. Odškrtávejte úkoly a sbírejte body.">
+<meta property="og:image" content="https://sarakrop.github.io/sicilie/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Sicílie ×3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#111a3d;--mute:#5d6589;--blue:#1d3fb0;--deep:#132a7d;--lem:#f6d12b;--org:#e2552c;--grn:#2f8f5b;--card:#f3f5fc;--line:#e1e5f4;--wbg:#fff4e8;--wink:#8a3a12;--sel:#e8edff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1130;--ink:#eef1ff;--mute:#a3abd3;--card:#141c44;--line:#253064;--wbg:#3a2316;--wink:#ffc9a8;--sel:#1d2a66}}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--deep)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--lem);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+body{min-height:100vh}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font:600 13px Inter,sans-serif;color:#111a3d;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff}
+.hrow{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 0 0}
+.hrow h1{font-size:clamp(32px,7vw,44px);margin-right:auto}
+.meb{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:6px 14px 6px 6px;min-height:44px;color:#fff;font-weight:600;font-size:15px}
+.prog{margin-top:18px}
+.prog .lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#c9d2ff;margin-bottom:8px}
+.prog .lbl b{font:400 26px/1 "DM Serif Display",serif;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.tl{aspect-ratio:1;border-radius:4px;border:0;padding:0;background:rgba(255,255,255,.12);min-height:0;position:relative}
+.tl.on{background:var(--lem)}
+.tl.on::after{content:"";position:absolute;inset:24%;background:var(--deep);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 20px}
+.pl{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:14px;padding:10px}
+.pl .tx{line-height:1.15}
+.pl .nm{font-size:14px;color:#c9d2ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .pt{font:400 22px/1 "DM Serif Display",serif}
+.pl .pt small{font:500 12px Inter,sans-serif;color:#c9d2ff}
+.pl.lead{background:rgba(246,209,43,.16);box-shadow:inset 0 0 0 1.5px var(--lem)}
+.band{height:14px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M14 1l3 6 6 0-6 0-3 6-3-6-6 0 6 0z' fill='%23f6d12b'/%3E%3Ccircle cx='0' cy='7' r='3' fill='%23fff'/%3E%3Ccircle cx='28' cy='7' r='3' fill='%23fff'/%3E%3C/svg%3E") repeat-x center}
+@media(max-width:420px){.pl{flex-direction:column;align-items:flex-start;gap:6px}}
+</style>
+<header>
+<div class="wrap">
+<div class="hrow"><h1>Sicílie ×3</h1><button class="meb" id="meb" aria-label="Změnit, kdo jsi"></button></div>
+<div class="prog"><div class="lbl"><span><b id="cnt">0</b> z 30 splněno</span><span id="left"></span></div><div class="tiles" id="tiles"></div></div>
+<div class="board" id="board"></div>
+</div>
+<div class="band" aria-hidden="true"></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;padding-top:max(10px,env(safe-area-inset-top))!important;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:40px;font-weight:600;font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.warn{margin:12px 0 0;font-size:14px;background:var(--wbg);color:var(--wink);border-radius:12px;padding:10px 12px}
+.warn:empty{display:none}
+</style>
+<div class="bar"><div class="wrap"><div class="seg" id="seg"></div></div></div>
+<div style="background:var(--bg)"><div class="wrap"><p class="warn" id="warn"></p></div></div>
+
+<style>
+main{padding:4px 0 calc(64px + env(safe-area-inset-bottom));background:var(--bg)}
+.sec{margin:28px 0 10px;display:flex;align-items:center;gap:10px}
+.sec h2{font-size:28px}
+.sec .dot{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);flex:none}
+.sec span{margin-left:auto;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.list{display:grid;gap:10px}
+.t{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 12px 14px 16px;scroll-margin-top:80px}
+.t .bd{flex:1}
+.meta{font-size:13px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.meta .p{font-weight:700;color:var(--org)}
+.t h3{font-size:20px;margin:3px 0 4px}
+.t p{margin:0;font-size:15px;color:var(--mute)}
+.chk{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;margin-top:2px;transition:transform .15s}
+.chk svg{width:20px;height:20px;stroke:var(--line);stroke-width:3;fill:none}
+.chk:hover svg{stroke:var(--blue)}
+.chk:active{transform:scale(.9)}
+.t.done{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.t.done h3{color:var(--mute)}
+.t.done .chk{background:var(--lem);border-color:var(--lem)}
+.t.done .chk svg{stroke:#111a3d}
+.got{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.got .avs{display:flex}.got .avs .av{width:24px;height:24px;font-size:11px;margin-right:-4px;box-shadow:0 0 0 2px var(--bg)}
+.got q{font-size:14px;font-style:italic;color:var(--ink);margin-left:6px}
+.t.flash{animation:fl 1.2s}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--lem)}100%{box-shadow:0 0 0 0 transparent}}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.empty h2{font-size:26px;color:var(--ink);margin-bottom:6px}
+</style>
+<div style="background:var(--bg)"><main class="wrap" id="main"></main></div>
+
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(460px,100%);max-width:100%;border-radius:22px}
+@media(max-width:600px){dialog{margin:auto 0 0;width:100%;border-radius:22px 22px 0 0}}
+dialog::backdrop{background:rgba(8,12,34,.6)}
+.dl{padding:20px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px}
+.dl .grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:-8px auto 0}
+.dl h3{font-size:26px}
+.dl .sub{font-size:14px;color:var(--mute);margin-top:4px}
+.lab{font-size:14px;font-weight:600;margin-bottom:8px;display:block}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);background:transparent;border-radius:14px;padding:12px 4px;font-weight:600;font-size:15px}
+.pick button[aria-pressed=true]{border-color:var(--blue);background:var(--sel)}
+.pick .av{width:36px;height:36px;font-size:16px}
+dialog{max-height:92vh;overflow:auto}
+.dl input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center}
+.row button{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:600}
+.ok{background:var(--blue);color:#fff!important;flex:1}
+.ghost{background:var(--card)}
+.del{background:transparent;color:var(--org)!important;padding-inline:6px!important;margin-right:auto}
+.err{color:var(--org);font-size:14px;margin:-6px 0 0}.err:empty{display:none}
+</style>
+<dialog id="dlg"><form class="dl" id="frm">
+<div class="grab" aria-hidden="true"></div>
+<div><h3 id="dT"></h3><div class="sub" id="dS"></div></div>
+<div><span class="lab">Kdo byl u toho?</span><div class="pick" id="pick"></div></div>
+<div><label class="lab" for="dN">Vzpomínka (nepovinné)</label><input id="dN" maxlength="140" placeholder="Co si z toho chcete pamatovat?" autocomplete="off"></div>
+<p class="err" id="dE"></p>
+<div class="row"><button type="button" class="del" id="dDel">Odškrtnout</button><button type="button" class="ghost" id="dX">Zpět</button><button type="submit" class="ok" id="dOk">Splněno</button></div>
+</form></dialog>
+
+<dialog id="who"><div class="dl">
+<div class="grab" aria-hidden="true"></div>
+<div><h3>Kdo jsi?</h3><div class="sub">Appka tě pak sama zaškrtne u úkolů, které splníš.</div></div>
+<div class="pick" id="wpick"></div>
+</div></dialog>
+
+<style>
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .25s;z-index:20;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const G=[{id:'sara',n:'Sára',c:'#f6d12b'},{id:'olca',n:'Olča',c:'#ff9b7a'},{id:'domca',n:'Domča',c:'#8fd3ff'}];
+const C={jidlo:['Jídlo','var(--org)'],pamatky:['Památky','var(--blue)'],priroda:['Příroda','var(--grn)'],vyzvy:['Výzvy','var(--lem)']};
+const T=[
+['jidlo','Arancina, nebo arancino?','Palermo i Catania','V Palermu je to „ona“, v Catanii „on“. Ochutnejte v obou městech a rozhodněte spor.',2],
+['jidlo','Snídaně jako Sicilanka','Kdekoli, ideálně Catania','Granita s briošku k snídani. Mandlová nebo pistáciová, briošku do ní namáčet.',1],
+['jidlo','Cannolo plněné na počkání','Cukrárna','Jen takové, které vám naplní před očima. Rozdělit se o něj se nesmí.',1],
+['jidlo','Pasta alla Norma','Catania','Lilek, rajčata, slaná ricotta. Původem z Catanie, tak tam.',1],
+['jidlo','Odvaha na street food','Palermo','Pane con la milza nebo sfincione z vozíku. Aspoň jedna z vás to musí dojíst.',3],
+['jidlo','Trh všemi smysly','Ballarò, Vucciria nebo La Pescheria','Projděte trh a kupte si tam něco k jídlu přímo od stánkaře.',2],
+['jidlo','Pistáciový den','Bronte a okolí','Pistáciové pesto, krém, zmrzlina. Celý den aspoň tři pistáciové věci.',2],
+['jidlo','Čokoláda z Modiky','Modica','Ochutnejte zrnitou modickou čokoládu a přivezte domů jednu tabulku na společný večer.',1],
+['jidlo','Víno pod sopkou','Svahy Etny nebo Marsala','Degustace místního vína. Každá si vybere favorita a obhájí ho.',2],
+['pamatky','Zlaté mozaiky','Monreale','Katedrála v Monreale. Najděte Krista Pantokratora a vylezte na střechu.',2],
+['pamatky','Údolí chrámů','Agrigento','Chrám Concordia za světla zapadajícího slunce.',2],
+['pamatky','Divadlo s výhledem na Etnu','Taormina','Antické divadlo, kde je kulisou sopka a moře.',2],
+['pamatky','Ortigia za soumraku','Syrakusy','Procházka starým městem a aperitiv u moře na hradbách.',1],
+['pamatky','Quattro Canti','Palermo','Fotka na barokní křižovatce, každá v jednom rohu.',1],
+['pamatky','142 schodů z majoliky','Caltagirone','Vyšlapat schodiště Santa Maria del Monte a vybrat si každá svůj oblíbený schod.',2],
+['pamatky','Trinacrie pro tři','Kdekoli','Najděte symbol trojnožky a kupte si každá malou připomínku. Tři nohy, tři kamarádky.',1],
+['priroda','Na Etnu','Etna','Vyjít k některému z kráterů. Pevné boty a bunda nutné i v létě.',3],
+['priroda','Bílé útesy','Scala dei Turchi','Fotka s bílou křídovou skálou nad tyrkysovým mořem.',1],
+['priroda','Rezervace Zingaro','Mezi Scopello a San Vito Lo Capo','Túra pobřežní stezkou a koupání v zátoce, kam se autem nedá.',3],
+['priroda','Solná pole při západu','Saline u Marsaly a Trapani','Větrné mlýny, růžová voda, západ slunce.',1],
+['priroda','Lodí na ostrovy','Liparské nebo Egadské ostrovy','Celodenní výlet lodí s koupáním na otevřeném moři.',3],
+['priroda','Isola Bella','Taormina','Doplavat nebo dobrodit na ostrůvek.',2],
+['priroda','Rocca di Cefalù','Cefalù','Vyšlapat na skálu nad městem a pak večeře na pláži.',2],
+['vyzvy','Amunì!','Kdekoli','Naučte se pár sicilských slov a použijte „Amunì“ (pojďme) před místním.',1],
+['vyzvy','Na svatbě u Kmotra','Savoca','Drink v baru Vitelli, kde se natáčel Kmotr.',2],
+['vyzvy','Co doporučíte?','Trattorie','Nechte číšníka objednat za všechny tři a snězte, co přinese.',2],
+['vyzvy','Ladící trojice','Kdekoli','Společná fotka ve stejných barvách. Citronová žlutá doporučena.',1],
+['vyzvy','Svítání u moře','Kdekoli na pobřeží','Vstát na východ slunce a skočit do moře před osmou.',3],
+['vyzvy','Svézt se Ape','Kdekoli','Projížďka tříkolkou Ape. Tři kola, tři holky.',2],
+['vyzvy','Nonna o radu','Kdekoli','Vyzvídejte od místní babičky recept a doma ho uvařte.',3]
+].map((a,i)=>({id:'t'+String(i+1).padStart(2,'0'),no:i+1,cat:a[0],t:a[1],pl:a[2],d:a[3],p:a[4]}));
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gN=id=>G.find(g=>g.id===id);
+const av=(g,cls='')=>`<span class="av ${cls}" style="background:${g.c}" aria-hidden="true">${g.n[0]}</span>`;
+const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let S={},me=null,f='todo',db=null,cur=null,sel=[];
+try{me=localStorage.getItem('sic3-me');f=localStorage.getItem('sic3-f')||'todo'}catch(e){}
+if(!gN(me))me=null;
+
+function score(){const s={};G.forEach(g=>s[g.id]=0);for(const t of T)(S[t.id]?.who||[]).forEach(w=>{if(w in s)s[w]+=t.p});return s}
+
+function renderHead(){
+ const done=T.filter(t=>S[t.id]).length,pts=T.filter(t=>!S[t.id]).reduce((a,t)=>a+t.p,0);
+ $('cnt').textContent=done;
+ $('left').textContent=done===30?'Všechno splněno!':`zbývá ${30-done} úkolů`;
+ $('tiles').innerHTML=T.map(t=>`<button class="tl${S[t.id]?' on':''}" data-j="${t.id}" aria-label="${t.no}. ${esc(t.t)}${S[t.id]?', splněno':''}"></button>`).join('');
+ const sc=score(),top=Math.max(...Object.values(sc));
+ const order=[...G].sort((a,b)=>sc[b.id]-sc[a.id]);
+ $('board').innerHTML=order.map(g=>`<div class="pl${top>0&&sc[g.id]===top?' lead':''}">${av(g)}<div class="tx"><div class="nm">${g.n}${g.id===me?' (ty)':''}</div><div class="pt">${sc[g.id]} <small>b.</small></div></div></div>`).join('');
+ const m=gN(me);
+ $('meb').innerHTML=m?`${av(m)}${m.n}`:`<span class="av" style="background:#fff">?</span>Kdo jsi?`;
+}
+function renderSeg(){
+ const n=T.filter(t=>S[t.id]).length;
+ $('seg').innerHTML=[['todo',`Zbývá ${30-n}`],['done',`Hotovo ${n}`],['all','Vše']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${f===k}">${l}</button>`).join('');
+}
+function card(t){
+ const r=S[t.id];
+ const got=r?`<div class="got"><span class="avs">${(r.who||[]).map(gN).filter(Boolean).map(g=>av(g)).join('')}</span>${r.note?`<q>${esc(r.note)}</q>`:''}</div>`:'';
+ return `<article class="t${r?' done':''}" id="${t.id}"><div class="bd"><div class="meta"><span>${esc(t.pl)}</span><span aria-hidden="true">·</span><span class="p">${t.p} ${t.p===1?'bod':'body'}</span></div><h3>${esc(t.t)}</h3>${r?'':`<p>${esc(t.d)}</p>`}${got}</div><button class="chk" data-t="${t.id}" aria-label="${r?'Upravit':'Označit jako splněné'}: ${esc(t.t)}">${CHK}</button></article>`;
+}
+function renderMain(){
+ let html='';
+ for(const [k,[l,c]] of Object.entries(C)){
+  const all=T.filter(t=>t.cat===k),d=all.filter(t=>S[t.id]).length;
+  const ts=all.filter(t=>f==='all'||(f==='done')===!!S[t.id]);
+  if(!ts.length)continue;
+  html+=`<div class="sec"><i class="dot" style="background:${c}"></i><h2>${l}</h2><span>${d}/${all.length}</span></div><div class="list">${ts.map(card).join('')}</div>`;
+ }
+ $('main').innerHTML=html||(f==='done'?`<div class="empty"><h2>Zatím nic</h2>První úkol na vás čeká. Třeba granita k snídani?</div>`:`<div class="empty"><h2>Všech 30 splněno!</h2>Sicílie je vaše. Amunì domů.</div>`);
+}
+function render(){renderHead();renderSeg();renderMain()}
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+function warn(t){$('warn').textContent=t||''}
+function drawPick(){$('pick').innerHTML=G.map(g=>`<button type="button" data-p="${g.id}" aria-pressed="${sel.includes(g.id)}">${av(g)}${g.n}</button>`).join('')}
+function openDlg(id){
+ cur=T.find(t=>t.id===id);const r=S[id];
+ sel=r?[...(r.who||[])]:(me?[me]:[]);
+ $('dT').textContent=cur.t;$('dS').textContent=`${cur.pl} · ${cur.p} ${cur.p===1?'bod':'body'} pro každou`;
+ $('dN').value=r?.note||'';$('dE').textContent='';
+ $('dDel').style.display=r?'':'none';$('dOk').textContent=r?'Uložit':'Splněno';
+ drawPick();$('dlg').showModal();
+}
+function openWho(){$('wpick').innerHTML=G.map(g=>`<button type="button" data-w="${g.id}" aria-pressed="${me===g.id}">${av(g)}${g.n}</button>`).join('');$('who').showModal()}
+
+/* Společné ukládání: Supabase (tabulka sicilie_ukoly). Bez nastavení jede appka jen v tomhle telefonu. */
+const SB={url:'https://tnjudqhvwrbxnkjrdzer.supabase.co',key:'sb_publishable_AeSX_H78iz_zx0Wu4WgLYg_xDaYUPTG'};
+const ON=SB.url.startsWith('https://');
+const H={apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json'};
+const KEYS=G.map(g=>g.id);
+let busy=0;
+function keepLocal(){try{localStorage.setItem('sic3-state',JSON.stringify(S))}catch(e){}}
+async function pull(){
+ if(!ON||busy)return;
+ try{
+  const r=await fetch(SB.url+'/rest/v1/sicilie_ukoly?select=id,who,note,at,by',{headers:H,cache:'no-store'});
+  if(!r.ok)throw 0;
+  const rows=await r.json();if(busy)return;
+  const n={};for(const x of rows)if(T.some(t=>t.id===x.id))n[x.id]={who:(x.who||[]).filter(w=>KEYS.includes(w)),note:x.note||'',at:x.at,by:x.by||''};
+  const ch=JSON.stringify(n)!==JSON.stringify(S);S=n;keepLocal();warn('');if(ch)render();
+ }catch(e){warn('Jste offline. Ukazuju poslední uložený stav, změny se zobrazí po připojení.')}
+}
+async function save(id,val){
+ const prev=S[id];
+ if(val)S[id]=val;else delete S[id];render();keepLocal();
+ if(!ON)return;
+ busy++;
+ try{
+  const r=val?await fetch(SB.url+'/rest/v1/sicilie_ukoly?on_conflict=id',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id,...val})})
+            :await fetch(SB.url+'/rest/v1/sicilie_ukoly?id=eq.'+id,{method:'DELETE',headers:H});
+  if(!r.ok)throw 0;
+ }catch(e){if(prev)S[id]=prev;else delete S[id];render();keepLocal();toast('Nepovedlo se uložit. Jsi připojená k internetu?')}
+ busy--;
+}
+
+document.addEventListener('click',e=>{
+ const q=s=>e.target.closest(s);let x;
+ if(x=q('[data-f]')){f=x.dataset.f;try{localStorage.setItem('sic3-f',f)}catch(_){}renderSeg();renderMain();return}
+ if(x=q('[data-t]')){openDlg(x.dataset.t);return}
+ if(x=q('[data-p]')){const k=x.dataset.p;sel=sel.includes(k)?sel.filter(y=>y!==k):[...sel,k];drawPick();return}
+ if(x=q('[data-w]')){me=x.dataset.w;try{localStorage.setItem('sic3-me',me)}catch(_){}$('who').close();renderHead();return}
+ if(x=q('[data-j]')){const id=x.dataset.j;if(f!=='all'&&(f==='done')!==!!S[id]){f='all';renderSeg();renderMain()}const el=$(id);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return}
+});
+$('meb').onclick=openWho;
+$('dX').onclick=()=>$('dlg').close();
+$('dDel').onclick=()=>{save(cur.id,null);$('dlg').close();toast('Odškrtnuto')};
+for(const d of[$('dlg'),$('who')])d.addEventListener('click',e=>{if(e.target===d)d.close()});
+$('frm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!sel.length){$('dE').textContent='Vyber aspoň jednu z vás.';return}
+ const was=!!S[cur.id],who=G.filter(g=>sel.includes(g.id));
+ save(cur.id,{who:who.map(g=>g.id),note:$('dN').value.trim().slice(0,140),at:new Date().toISOString(),by:me||''});
+ $('dlg').close();
+ toast(was?'Uloženo':`+${cur.p} ${cur.p===1?'bod':'body'} pro ${who.map(g=>g.n).join(', ').replace(/, ([^,]*)$/,' a $1')}`);
+});
+
+
+render();
+if(!me)setTimeout(()=>{try{openWho()}catch(_){}},400);
+
+try{S=JSON.parse(localStorage.getItem('sic3-state')||'{}')}catch(e){S={}}
+render();
+if(ON){pull();setInterval(()=>{if(document.visibilityState==='visible')pull()},8000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});addEventListener('online',pull)}
+else warn('Ukázkový režim: postup se ukládá jen v tomhle telefonu.');
+}
+</script>
+</body>
+</html>
